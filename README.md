@@ -1,21 +1,21 @@
-# tiny-checkers-01
+# tiny-checkers-01 — v2 engine
 
-A checkers engine in under 4 KB of Python, written for the
-[tiny-checkers-01](https://make.fun/c/tiny-checkers-01-run-20261201)
-bounty on make.fun: the strongest English draughts engine that fits the
-size cap.
+A compact English draughts (8x8 checkers) engine for the make.fun
+tiny-checkers-01 competition. The board is an array of the 32 dark
+squares with precomputed step/jump tables; search is negamax alpha-beta
+with PVS, a transposition table and iterative deepening over fixed,
+deterministic node budgets, with incremental Zobrist hashing and
+incremental evaluation maintained in make/unmake. Past the horizon a
+capture-only quiescence search runs, since captures are compulsory;
+men are scored for advancement, centre control and back-rank guarding,
+kings for centralisation. No clock, no randomness: every move is a pure
+function of the position. Local grade on the kit's practice trial:
+Elo 1080 (3 wins, 18 draws, 3 losses), replay matched byte for byte.
 
-[![competition](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
-[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/billionser/tiny-checkers-01/rank.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
-[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/billionser/tiny-checkers-01/reward.svg)](https://make.fun/c/tiny-checkers-01-run-20261201)
+The readable source is `engine.py`; `main.py` is packed from it with
+`makefun compress` (3,711 bytes).
 
-How it plays: 32-square bitboards; negamax alpha-beta with a
-transposition table; killer and history move ordering, root moves
-re-ordered by the previous iteration's scores; quiescence that searches
-on through captures only. The search runs under fixed node budgets
-(12,500 nodes a move, 520,000 a game) with no clock and no randomness,
-so every game is deterministic and replays move for move.
-
-`main.py` is the whole engine (Python 3.13, standard library only),
-packed from its readable source with `makefun compress`. Licensed
-under the MIT License; see `LICENSE`.
+![Competition](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)
+![Rank](https://make.fun/badge/tiny-checkers-01-run-20261201/billionser/tiny-checkers-01/rank.svg)
+![Reward](https://make.fun/badge/tiny-checkers-01-run-20261201/billionser/tiny-checkers-01/reward.svg)
+[make.fun competition page](https://make.fun/c/tiny-checkers-01-run-20261201)
